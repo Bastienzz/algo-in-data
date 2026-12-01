@@ -14,7 +14,7 @@ seed = 42
 [training]
 device = "gpu"
 epochs = 10
-batch_size = 32
+batch_size = 256
 learning_rate = 1e-2
 schedule = "constant"
 warmup_steps = 0

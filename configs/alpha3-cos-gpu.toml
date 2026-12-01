@@ -14,7 +14,7 @@ seed = 42
 [training]
 device = "gpu"
 epochs = 20 # changed
-batch_size = 32
+batch_size = 256
 learning_rate = 1e-3
 schedule = "cosine"
 warmup_steps = 20000
