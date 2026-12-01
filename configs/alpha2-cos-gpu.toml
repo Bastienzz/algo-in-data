@@ -1,0 +1,28 @@
+# Default transformer
+
+[model]
+type = "transformer"
+d_model = 64
+n_heads = 4
+n_layers = 2
+ffn_mult = 2
+
+[data]
+years = [2022, 2023, 2024, 2025]
+seed = 42
+
+[training]
+device = "gpu"
+epochs = 10
+batch_size = 32
+learning_rate = 1e-2
+schedule = "cosine"
+warmup_steps = 20000
+eval_subset = 20000
+validation_subset = 20000
+batched = true
+log_every = 20000
+
+[evaluation]
+every = 1
+openings = 20

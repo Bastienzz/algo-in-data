@@ -1,0 +1,7 @@
+[deps]
+GLMakie = "e9467ef8-e4e7-5192-8a1a-b1aee30e663a"
+HomeworkAD = "c0e46358-0271-460a-bb2d-0d7773e3ba08"
+Reversi = "8f7655e2-04a7-45c2-9cb3-16b1b80822ae"
+
+[sources]
+HomeworkAD = {path = ".."}
