@@ -1,0 +1,32 @@
+┌ Error: CUDA.jl could not find an appropriate CUDA runtime to use.
+│ 
+│ CUDA.jl's JLLs were precompiled without an NVIDIA driver present.
+│ This can happen when installing CUDA.jl on an HPC log-in node,
+│ or in a container. In that case, you need to specify which CUDA
+│ version to use at run time by calling `CUDA.set_runtime_version!`
+│ or provisioning the preference it sets at compile time.
+│ 
+│ If no runtime and compiler artifacts exist for that CUDA version and
+│ platform, install a local toolkit and call
+│ `CUDA.set_runtime_version!(local_toolkit=true)` instead.
+│ 
+│ If you are not running in a container or on an HPC log-in node,
+│ try re-compiling the CUDA runtime JLL and re-loading CUDA.jl:
+│      pkg = Base.PkgId(Base.UUID("76a88914-d11a-5bdc-97e0-2f5a05c973a2"),
+│                       "CUDA_Runtime_jll")
+│      Base.compilecache(pkg)
+│      # re-start Julia and re-load CUDA.jl
+│ 
+│ For more details, refer to the CUDA.jl documentation at
+│ https://cuda.juliagpu.org/stable/installation/overview/
+└ @ CUDACore ~/.julia/packages/CUDACore/gfTex/src/initialization.jl:130
+ERROR: CUDA runtime not found
+Stacktrace:
+ [1] error(s::String)
+   @ Base ./error.jl:35
+ [2] functional
+   @ ~/.julia/packages/CUDACore/gfTex/src/initialization.jl:47 [inlined]
+ [3] versioninfo(io::IOStream)
+   @ CUDATools ~/.julia/packages/CUDATools/XfQU9/src/utilities.jl:11
+ [4] top-level scope
+   @ none:1
