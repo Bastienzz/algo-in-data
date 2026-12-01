@@ -1,5 +1,3 @@
-# Default transformer
-
 [model]
 type = "transformer"
 d_model = 128 # standard: n_heads = d_model / 32
