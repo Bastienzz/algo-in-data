@@ -77,8 +77,8 @@ function prepare_data(; seed, years=2024:2025)
     end
     unique!(record -> record.moves, records)
     Random.shuffle!(Random.Xoshiro(seed), records)
-    num_train = floor(Int, length(records) * 0.6)
-    num_validation = floor(Int, length(records) * 0.2)
+    num_train = floor(Int, length(records) * 0.9)
+    num_validation = floor(Int, length(records) * 0.05)
 
     train_records = records[1:num_train]
     validation_records = records[(num_train + 1):(num_train + num_validation)]
