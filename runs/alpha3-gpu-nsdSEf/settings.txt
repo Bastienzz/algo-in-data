@@ -1,0 +1,5 @@
+model    = TransformerConfig(64, 4, 2, 2)
+training = TrainConfig(10, 256, 0.001, :constant, 0, 20000, 20000, 42, :gpu, true, 20000)
+years    = [2022, 2023, 2024, 2025]
+start    = random initialisation
+parameters = 71425

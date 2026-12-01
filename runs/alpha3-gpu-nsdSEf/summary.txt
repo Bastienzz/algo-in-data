@@ -1,0 +1,5 @@
+best_epoch          = 10
+validation_loss     = 1.4201695014953613
+validation_accuracy = 0.46445
+test_loss           = 1.414277605893747
+test_accuracy       = 0.4682838645329629
