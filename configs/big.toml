@@ -13,7 +13,7 @@ seed = 42
 
 [training]
 device = "gpu"
-epochs = 5 # to begin
+epochs = 25
 batch_size = 1024
 learning_rate = 1.5e-3 # augmente un petit peu vu que batch plus grand
 schedule = "cosine"
