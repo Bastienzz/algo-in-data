@@ -1,6 +1,6 @@
 #!/bin/bash
 # Submission script for Lyra
-#SBATCH --job-name=gpu-test
+#SBATCH --job-name=gpu-alpha3
 #SBATCH --time=01:00:00
 #
 #SBATCH --ntasks=1
@@ -15,6 +15,4 @@
 module load Julia/1.11.3-linux-x86_64
 
 CONFIG=${1:-configs/alpha3-gpu.toml}
-
-julia --project=training-gpu -e 'using CUDA; CUDA.versioninfo()'
 julia --project=training-gpu scripts/train.jl "$CONFIG"
