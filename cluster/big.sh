@@ -14,5 +14,5 @@
 
 module load Julia/1.11.3-linux-x86_64
 
-CONFIG=${1:-configs/alpha3-cos-gpu-big.toml}
+CONFIG=${1:-configs/big.toml}
 julia --project=training-gpu scripts/train.jl "$CONFIG"
