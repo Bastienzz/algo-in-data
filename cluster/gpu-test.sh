@@ -12,7 +12,6 @@
 #SBATCH --mail-user=bastien.dubois@student.uclouvain.be
 #SBATCH --mail-type=ALL
 
-CONFIG=${1:-configs/alpha3-gpu.toml}
+module load Julia/1.11.3-linux-x86_64
 
 julia --project=training-gpu -e 'using CUDA; CUDA.versioninfo()'
-julia --project=training-gpu scripts/train.jl "$CONFIG"
