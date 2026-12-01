@@ -1,7 +1,7 @@
 #!/bin/bash
 # Submission script for Lyra
 #SBATCH --job-name=big2
-#SBATCH --time=40:00:00
+#SBATCH --time=2-00:00:00
 #
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
