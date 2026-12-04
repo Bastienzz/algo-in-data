@@ -6,7 +6,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
 #SBATCH --gres="gpu:1"
-#SBATCH --mem-per-cpu=32768 # megabytes
+#SBATCH --mem-per-cpu=16384 # megabytes
 #SBATCH --partition=batch
 #
 #SBATCH --mail-user=bastien.dubois@student.uclouvain.be
