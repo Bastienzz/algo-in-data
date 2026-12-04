@@ -16,4 +16,4 @@ module load Julia/1.11.3-linux-x86_64
 
 TENSOR=${1:-runs/big2-90-no-augm-batch1024/best.safetensors}
 CONFIG=${1:-configs/big2.toml}
-julia --project=training-gpu -t "$TENSOR" scripts/evaluate.jl --config="$CONFIG" --device=gpu --openings=100
+julia --project=training-gpu -t 8 scripts/evaluate.jl "$TENSOR" --config="$CONFIG" --device=gpu --openings=100
