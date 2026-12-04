@@ -1,3 +1,6 @@
+# julia scripts/setup_envs.jl
+#         [--gpu]
+
 using Pkg
 
 const ROOT = dirname(@__DIR__)

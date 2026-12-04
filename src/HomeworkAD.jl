@@ -20,6 +20,7 @@ include("encoding.jl")
 # Models
 include("model.jl")
 include("batching.jl")
+include("symmetry.jl")
 include("transformer.jl")
 
 # Training
@@ -58,6 +59,11 @@ export Forward,
     add_positions,
     batched_attention,
     batched_cross_entropy,
+    # symmetry
+    symmetric_sample,
+    symmetric_samples,
+    N_SYMMETRIES,
+    augment_batch,
     # models
     ModelConfig,
     MLPConfig,
@@ -71,6 +77,8 @@ export Forward,
     top1_accuracy,
     evaluate_player,
     evaluate_against,
+    test_accuracies,
+    format_accuracies,
     # train
     TrainConfig,
     run_experiment

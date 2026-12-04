@@ -1,3 +1,6 @@
+#   julia --project=training -t auto scripts/train.jl configs/....toml 
+#         [--checkpoint=runs/XXXX-XXXX/last.safetensors]
+
 import TOML
 
 function parse_arguments(args)

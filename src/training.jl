@@ -13,6 +13,7 @@ Base.@kwdef struct TrainConfig
     device::Symbol = :cpu             # cpu or gpu
     batched::Bool = false             # true = one graph per batch
     log_every::Int = 10_000
+    augment::Bool = false             # using the 4 safe symmetries
 end
 
 
@@ -109,9 +110,12 @@ function train(;
     rng = Random.Xoshiro(seed)
     order = collect(eachindex(samples))
 
+    augment_rng = Random.Xoshiro(seed + 2)   # so that if no augmentation, unchanged
+
     eval_rng = Random.Xoshiro(seed + 1)
     train_eval = _subset(samples, config.eval_subset, eval_rng)
     validation_eval = _subset(validation, config.validation_subset, eval_rng)
+    validation_orientations = [symmetric_samples(validation_eval, k) for k in 1:N_SYMMETRIES]
 
     steps_per_epoch = cld(length(order), config.batch_size)
     total_steps = epochs * steps_per_epoch
@@ -136,7 +140,13 @@ function train(;
                         Optimisers.adjust!(state, alpha)
                     end
                     # mean gradient over the batch, computed on all threads
-                    batch_gradient!(accumulated, buffers, loss, parameters, samples, batch, model_config, T; batched)
+                    if config.augment
+                        batch_samples = augment_batch(augment_rng, samples, batch)
+                        batch_gradient!(accumulated, buffers, loss, parameters, batch_samples, eachindex(batch_samples),
+                            model_config, T; batched)
+                    else
+                        batch_gradient!(accumulated, buffers, loss, parameters, samples, batch, model_config, T; batched)
+                    end
                     state, updated = Optimisers.update!(state, parameters.components, accumulated.components)
                     parameters = Flatten(updated)
                     if b % log_interval == 0 || b == steps_per_epoch
@@ -154,6 +164,9 @@ function train(;
             validation_loss = mean_loss(loss, parameters, validation_eval, model_config; device),
             validation_accuracy = model_config isa ModelConfig ?
                 top1_accuracy(model_config, parameters, validation_eval; device) : NaN,
+            # mean over the 4 orientations
+            validation_accuracy_all = model_config isa ModelConfig ?
+                sum(v -> top1_accuracy(model_config, parameters, v; device), validation_orientations) / N_SYMMETRIES : NaN,
             learning_rate = alpha,
             training_seconds = training_seconds,
         )
@@ -241,12 +254,13 @@ function run_experiment(
     end
 
     history_path = joinpath(run_dir, "history.csv")
-    write(history_path, "epoch,train_loss,validation_loss,validation_accuracy,learning_rate,training_seconds\n")
+    write(history_path, "epoch,train_loss,validation_loss,validation_accuracy,validation_accuracy_all,learning_rate,training_seconds\n")
     best_loss = Ref(Inf)
     callback = function (parameters, metrics)
         open(history_path, "a") do io
             println(io, join((metrics.epoch, metrics.train_loss, metrics.validation_loss,
-                metrics.validation_accuracy, metrics.learning_rate, metrics.training_seconds), ","))
+                metrics.validation_accuracy, metrics.validation_accuracy_all, metrics.learning_rate,
+                metrics.training_seconds), ","))
         end
         save_player(joinpath(run_dir, "last.safetensors"), parameters, model_config)
         if metrics.validation_loss < best_loss[]
@@ -267,17 +281,20 @@ function run_experiment(
 
     device = train_config.device
     test_loss = mean_loss(loss, result.parameters, data.test, model_config; device)
-    test_accuracy = top1_accuracy(model_config, result.parameters, data.test; device)
+    test = test_accuracies(model_config, result.parameters, data.test; device)
+    test_accuracy = test.f5
     best = result.history[result.best_epoch + 1]
     summary = """
-        best_epoch          = $(result.best_epoch)
-        validation_loss     = $(best.validation_loss)
-        validation_accuracy = $(best.validation_accuracy)
-        test_loss           = $test_loss
-        test_accuracy       = $test_accuracy
+        best_epoch              = $(result.best_epoch)
+        validation_loss         = $(best.validation_loss)
+        validation_accuracy     = $(best.validation_accuracy)
+        validation_accuracy_all = $(best.validation_accuracy_all)
+        test_loss               = $test_loss
+        test_accuracy           = $test_accuracy
+        $(format_accuracies(test))
         """
     write(joinpath(run_dir, "summary.txt"), summary)
     println(summary)
     println("Saved model: ", joinpath(run_dir, "best.safetensors"))
-    return (; result..., run_dir, test_loss, test_accuracy)
+    return (; result..., run_dir, test_loss, test_accuracy, test_accuracies = test)
 end

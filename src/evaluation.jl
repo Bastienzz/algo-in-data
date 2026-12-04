@@ -53,16 +53,32 @@ default_opponents() = [
     "minimax-3" => Reversi.MinimaxPlayer(3),
 ]
 
+# takes into account the 4 possible first moves
+function test_accuracies(config::ModelConfig, parameters, samples; device::Symbol = :cpu)
+    accuracies = [top1_accuracy(config, parameters, symmetric_samples(samples, k); device) for k in 1:N_SYMMETRIES]
+    return (; zip(Symbol.(SYMMETRY_OPENINGS), accuracies)..., mean = sum(accuracies) / N_SYMMETRIES)
+end
+
+format_accuracies(a) = "accuracy by first move: " *
+    join(("$m $(round(a[Symbol(m)]; digits = 4))" for m in SYMMETRY_OPENINGS), "  ") *
+    "  | mean $(round(a.mean; digits = 4))"
+
+_score(w, d, l) = w + d + l == 0 ? NaN : (w + 0.5 * d) / (w + d + l)
+_percent(x) = string(round(100 * x; digits = 1), "%")
+
 function evaluate_player(candidate, opponent; openings = 10, opening_plies = 8, seed = 42)
     openings > 0 || throw(ArgumentError("openings must be positive"))
-    opening_plies >= 0 || throw(ArgumentError("opening_plies must be nonnegative"))
+    opening_plies >= 1 || throw(ArgumentError("opening_plies must be at least 1 (the first move)"))
     Random.seed!(seed)
     opening_rng = Random.Xoshiro(seed)
-    wins = draws = losses = 0
+    per_first_move = cld(openings, length(SYMMETRY_OPENINGS))
+    colours = (Reversi.BLACK, Reversi.WHITE)
+    counts = Dict((colour, first_move) => [0, 0, 0] for colour in colours, first_move in SYMMETRY_OPENINGS) # W, D, L
 
-    for _ in 1:openings
+    for first_move in SYMMETRY_OPENINGS, _ in 1:per_first_move
         opening = Reversi.ReversiGame()
-        for _ in 1:opening_plies
+        Reversi.make_move!(opening, first_move)
+        for _ in 2:opening_plies
             Reversi.is_game_over(opening) && break
             moves = Reversi.valid_moves(opening)
             if isempty(moves)
@@ -72,7 +88,7 @@ function evaluate_player(candidate, opponent; openings = 10, opening_plies = 8, 
             end
         end
 
-        for colour in (Reversi.BLACK, Reversi.WHITE)
+        for colour in colours
             game = deepcopy(opening)
             players = Dict{Int, Reversi.Player}(
                 colour => candidate,
@@ -81,17 +97,18 @@ function evaluate_player(candidate, opponent; openings = 10, opening_plies = 8, 
             Reversi.game_loop!(game, players)
 
             winner = Reversi.get_winner(game)
-            if winner == colour
-                wins += 1
-            elseif winner == Reversi.EMPTY
-                draws += 1
-            else
-                losses += 1
-            end
+            outcome = winner == colour ? 1 : winner == Reversi.EMPTY ? 2 : 3
+            counts[(colour, first_move)][outcome] += 1
         end
     end
 
-    return (; wins, draws, losses, score = (wins + 0.5 * draws) / (2 * openings))
+    total(keep) = sum(v for (k, v) in counts if keep(k))
+    wins, draws, losses = total(_ -> true)
+    black = _score(total(k -> k[1] == Reversi.BLACK)...)
+    white = _score(total(k -> k[1] == Reversi.WHITE)...)
+    by_first_move = Dict(m => _score(total(k -> k[2] == m)...) for m in SYMMETRY_OPENINGS)
+    return (; wins, draws, losses, games = wins + draws + losses, score = _score(wins, draws, losses),
+        black, white, by_first_move, counts)
 end
 
 function evaluate_against(candidate, opponents = default_opponents(); openings = 20, seed = 42, io::IO = stdout)
@@ -99,7 +116,9 @@ function evaluate_against(candidate, opponents = default_opponents(); openings =
     for (name, opponent) in opponents
         r = evaluate_player(candidate, opponent; openings, seed)
         println(io, rpad(name, 12), " W/D/L ", r.wins, "/", r.draws, "/", r.losses,
-            " | score ", round(100 * r.score; digits = 1), "%")
+            " | score ", _percent(r.score),
+            " | black ", _percent(r.black), "  white ", _percent(r.white),
+            " | ", join(("$m " * _percent(r.by_first_move[m]) for m in SYMMETRY_OPENINGS), "  "))
         flush(io)
         push!(results, name => r)
     end

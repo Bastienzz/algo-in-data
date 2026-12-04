@@ -222,6 +222,45 @@ end
     @test all(m -> isfinite(m.train_loss) && isfinite(m.validation_loss), result.history)
 end
 
+@testset "Board symmetries" begin
+    maps = AD.SYMMETRY_MAPS
+    @test all(sort(m) == 1:64 for m in maps)                               # permutations of the squares
+    @test all(m[m] == 1:64 for m in maps)                                  # each one is its own inverse
+    @test all(any(maps[k] == maps[i][maps[j]] for k in eachindex(maps)) for i in eachindex(maps), j in eachindex(maps))  # a group
+
+    # the starting position and its legal moves do not change
+    game, sample = start_sample()
+    start = AD.compact_sample(sample)
+    for k in 1:AD.N_SYMMETRIES
+        moved = symmetric_sample(start, k)
+        @test (moved.mine, moved.theirs, moved.legal) == (start.mine, start.theirs, start.legal)
+    end
+    # the first move f5 is sent to the 4 openings in SYMMETRY_OPENINGS
+    f5 = AD._square(AD.move_to_index("f5")...)
+    @test [AD._square(AD.move_to_index(m)...) for m in AD.SYMMETRY_OPENINGS] == [maps[k][f5] for k in 1:AD.N_SYMMETRIES]
+
+    # a whole game played through a symmetry gives the symmetric samples (same legal moves, same flips)
+    to_string((row, col)) = string('a' + col - 1, row)
+    record = random_record(Random.Xoshiro(21))
+    samples = AD.compact_sample.(AD.record_to_transformer_samples(record))
+    for k in 1:AD.N_SYMMETRIES
+        moved_record = (; moves = [m == "pass" ? m : to_string(AD.SYMMETRY_FUNCTIONS[k](AD.move_to_index(m)...))
+            for m in record.moves])
+        moved = AD.compact_sample.(AD.record_to_transformer_samples(moved_record))
+        @test moved == symmetric_samples(samples, k)
+    end
+    @test symmetric_samples(symmetric_samples(samples, 2), 2) == samples
+
+    # training with augmentation runs, and reports the accuracy in the 4 orientations
+    result = AD.train(; loss = AD.transformer_loss, parameters = init_params(SMALL_TRANSFORMER),
+        samples = samples[1:8], validation = samples[1:8], model_config = SMALL_TRANSFORMER,
+        config = TrainConfig(epochs = 1, batch_size = 4, augment = true, log_every = 1_000_000))
+    @test all(m -> isfinite(m.train_loss) && 0 <= m.validation_accuracy_all <= 1, result.history)
+    accuracies = test_accuracies(SMALL_TRANSFORMER, result.parameters, samples)
+    @test keys(accuracies) == (:f5, :c4, :e6, :d3, :mean)
+    @test accuracies.mean ≈ (accuracies.f5 + accuracies.c4 + accuracies.e6 + accuracies.d3) / 4
+end
+
 @testset "Batch gradient on threads = mean of the gradients" begin
     samples = AD.compact_sample.(AD.record_to_transformer_samples(random_record(Random.Xoshiro(12)))[1:6])
     parameters = init_params(SMALL_TRANSFORMER)
@@ -298,8 +337,11 @@ end
             @test all(player.parameters.components .== parameters.components)
             game = Reversi.ReversiGame()
             @test Reversi.get_move(player, game) in Reversi.valid_moves(game)
-            result = evaluate_player(player, Reversi.RandomPlayer(); openings = 1)  # 2 complete games
-            @test result.wins + result.draws + result.losses == 2
+            result = evaluate_player(player, Reversi.RandomPlayer(); openings = 1)  # 4 first moves × 2 colours
+            @test result.wins + result.draws + result.losses == result.games == 8
+            @test 0 <= result.black <= 1 && 0 <= result.white <= 1
+            @test sort(collect(keys(result.by_first_move))) == sort(collect(AD.SYMMETRY_OPENINGS))
+            @test result.score ≈ (result.black + result.white) / 2
         end
     end
 end
