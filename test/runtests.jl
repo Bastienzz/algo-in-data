@@ -37,4 +37,4 @@ include("test_models_sanity.jl")
 # Part 3
 
 # To test your second-order AD on neural networks, uncomment this tests
-#include("test_second_order.jl")
+include("test_second_order.jl")
