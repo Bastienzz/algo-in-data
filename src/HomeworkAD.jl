@@ -34,6 +34,8 @@ export Forward,
     VectNode,
     gradient,
     gradient!,
+    hvp,
+    hessian,
     # reversi
     Player,
     load_player,

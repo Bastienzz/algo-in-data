@@ -63,6 +63,10 @@ end
 function Flatten(components::Vector{<:Number})
     return Flatten([components])
 end
+# same for a vector of dual numbers (`Dual` is not a subtype of `Number`)
+function Flatten(components::Vector{<:Forward.Dual})
+    return Flatten([components])
+end
 Flatten(args...) = Flatten(collect(args))
 Base.length(v::Flatten) = sum(length, v.components)
 Base.size(v::Flatten) = (length(v),)

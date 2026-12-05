@@ -8,6 +8,12 @@ struct Dual
     derivative::Union{Float64,Dual}
 end
 Dual(value::Number, derivative::Number) = Dual(Float64(value), Float64(derivative))
+# needed to use dual numbers as values of the reverse graph (second order, reverse_vectorized.jl)
+Dual(value::Number) = Dual(value, 0)
+Dual(x::Dual) = x
+Base.copy(x::Dual) = x
+Base.adjoint(x::Dual) = x
+Base.one(::Type{Dual}) = Dual(1, 0)
 
 Base.broadcastable(value::Dual) = Ref(value)
 Base.zero(::Dual) = Dual(0, 0)
@@ -28,7 +34,11 @@ Base.:*(x::Dual, y::Dual) =
 Base.:/(x::Dual, y::Dual) =
     Dual(x.value / y.value, (x.derivative * y.value - x.value * y.derivative) / y.value^2)
 Base.:^(x::Dual, exponent::Integer) = Base.power_by_squaring(x, exponent)
+# real exponent (e.g. the 2.0f0 of `x .^ 2` in a Float32 graph): exact power when it is an integer
+Base.:^(x::Dual, exponent::Real) = isinteger(exponent) ? x^Int(exponent) :
+    Dual(x.value^exponent, exponent * x.value^(exponent - 1) * x.derivative)
 Base.tanh(x::Dual) = Dual(tanh(x.value), (1 - tanh(x.value)^2) * x.derivative)
+Base.sech(x::Dual) = Dual(sech(x.value), -sech(x.value) * tanh(x.value) * x.derivative)
 Base.exp(x::Dual) = Dual(exp(x.value), exp(x.value) * x.derivative)
 Base.log(x::Dual) = Dual(log(x.value), x.derivative / x.value)
 Base.isless(x::Dual, y::Number) = x.value < y
