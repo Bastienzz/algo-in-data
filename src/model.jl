@@ -7,11 +7,6 @@ end
 
 # —————————— Util ——————————
 
-function softmax(x)
-    exps = exp.(x .- maximum(x))
-    return exps ./ sum(exps)
-end
-
 relu(x) = max(0, x)
 
 function parameter_shapes(config::MLPConfig)

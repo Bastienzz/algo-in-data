@@ -8,20 +8,6 @@ end
 
 # —————————— Util ——————————
 
-function transformer_layernorm(x, gamma, beta)
-    n = Float32(size(x, 2))
-    mean = sum(x; dims = 2) ./ n
-    centered = x .- mean
-    variance = sum(centered .^ 2; dims = 2) ./ n
-    normalized = centered .* ((variance .+ 1.0f-5) .^ (-0.5f0))
-    return normalized .* gamma .+ beta
-end
-
-function row_softmax(x)
-    exps = exp.(x .- maximum(x; dims = 2))
-    return exps ./ sum(exps; dims = 2)
-end
-
 parameter_shapes(c::TransformerConfig) = [e.shape for e in parameter_layout(c)]
 parameter_names(c::TransformerConfig) = [e.name for e in parameter_layout(c)]
 

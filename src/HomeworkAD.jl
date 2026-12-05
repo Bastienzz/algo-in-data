@@ -11,6 +11,7 @@ include("forward.jl")
 include("flatten.jl")
 include("reverse_vectorized.jl")
 include("device.jl")
+include("fused.jl")
 
 # Data
 include("wthor.jl")
@@ -40,6 +41,10 @@ export Forward,
     Player,
     load_player,
     save_player,
+    # fused
+    softmax,
+    row_softmax,
+    transformer_layernorm,
     # wthor
     download_wthor,
     read_wthor_records,

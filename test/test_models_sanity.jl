@@ -8,9 +8,7 @@ import Reversi
 import TOML
 
 const AD = HomeworkAD
-
-Base.:^(x::AD.Forward.Dual, p::Real) = AD.Forward.Dual(x.value^p, p * x.value^(p - 1) * x.derivative)
-Base.adjoint(x::AD.Forward.Dual) = x
+const CGE = AD.CGE
 
 function random_record(rng)
     game = Reversi.ReversiGame()
@@ -195,6 +193,36 @@ end
     for i in rand(Random.Xoshiro(2), 1:length(parameters), 20)
         @test reverse[i] ≈ Forward.gradient(loss, parameters, i) atol = 1e-5
     end
+end
+
+@testset "Fused LayerNorm and softmax = elementary operations" begin
+    rng = Random.Xoshiro(31)
+    x, gamma, beta = randn(rng, Float32, 128, 16), randn(rng, Float32, 1, 16), randn(rng, Float32, 1, 16)
+    weights = randn(rng, Float32, 128, 16)                    # a random linear loss on the output
+    v = randn(rng, Float32, 64); v_weights = randn(rng, Float32, 64)
+    functions = [
+        "layernorm" => (w -> sum(weights .* AD.transformer_layernorm(w.components...)), Flatten([x, gamma, beta])),
+        "row softmax" => (w -> sum(weights .* AD.row_softmax(only(w.components))), Flatten([x])),
+        "softmax" => (w -> sum(v_weights .* AD.softmax(only(w.components))), Flatten([v])),
+    ]
+    for (name, (f, input)) in functions
+        AD.use_fused!(false)
+        value, expected = f(input), AD.gradient(f, input)
+        AD.use_fused!(true)
+        @test f(input) ≈ value rtol = 1e-5
+        result = AD.gradient(f, input)
+        @test all(isapprox.(result.components, expected.components; rtol = 1e-4, atol = 1e-5))
+    end
+    # the graph of a transformer is much smaller, with the same gradient
+    samples = AD.compact_sample.(AD.record_to_transformer_samples(random_record(Random.Xoshiro(32)))[1:4])
+    batch, parameters = AD.make_batch(samples), init_params(SMALL_TRANSFORMER)
+    loss = p -> AD.transformer_loss(p, batch, SMALL_TRANSFORMER)
+    nodes(p) = length(CGE.topological_order(loss(Flatten(AD.VectNode{AD.Value}.(p.components)))))
+    AD.use_fused!(false)
+    expected, elementary_nodes = AD.gradient(loss, parameters), nodes(parameters)
+    AD.use_fused!(true)
+    @test all(isapprox.(AD.gradient(loss, parameters).components, expected.components; rtol = 1e-3, atol = 1e-5))
+    @test nodes(parameters) < elementary_nodes
 end
 
 @testset "Training step" begin
