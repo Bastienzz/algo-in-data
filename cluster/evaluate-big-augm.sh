@@ -7,12 +7,13 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --gres="gpu:1"
 #SBATCH --mem-per-cpu=16384 # megabytes
-#SBATCH --partition=batch
+#SBATCH --partition=gpu
 #
 #SBATCH --mail-user=bastien.dubois@student.uclouvain.be
 #SBATCH --mail-type=ALL
 
-module load Julia/1.11.3-linux-x86_64
+export PATH="$HOME/.juliaup/bin:$PATH"
+export JULIA_DEPOT_PATH="$GLOBALSCRATCH/.julia"
 
 TENSOR=${1:-runs/big-augm-HjQQCG/best.safetensors}
 CONFIG=${1:-configs/big-augm.toml}
