@@ -18,4 +18,4 @@ export JULIA_DEPOT_PATH="$GLOBALSCRATCH/.julia"
 CONFIG=${1:-configs/big2.toml}
 TENSOR=${1:-runs/big2-90-no-augm-batch1024/best.safetensors}
 
-julia --project=training-gpu scripts/train.jl "$CONFIG" --checkpoint "$TENSOR"
+julia --project=training-gpu scripts/train.jl "$CONFIG" --checkpoint="$TENSOR"
