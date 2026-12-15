@@ -1,6 +1,15 @@
 #   julia --project=training scripts/compare.jl PLAYER_A PLAYER_B 
 #         [--openings=100]
-#julia --project=training scripts/compare.jl runs/big-augm-HjQQCG/best.safetensors runs/small-gpu-augm/best.safetensors
+#   julia --project=training scripts/compare.jl runs/big2-90-no-augm-batch1024/best.safetensors runs/big2-augm-popbqP/best.safetensors
+
+# 1. runs/small-gpu-79w5p7/best.safetensors
+# 2. runs/small-gpu-augm/best.safetensors
+# 3. runs/big-90-no-augm-batch1024/best.safetensors
+# 4. runs/big-augm-HjQQCG/best.safetensors
+# 5. runs/big2-90-no-augm-batch1024/best.safetensors
+# 6. runs/big2-augm-popbqP/best.safetensors
+
+
 using HomeworkAD
 import Reversi
 
