@@ -1,0 +1,1079 @@
+Julia threads: 1
+Model: TransformerConfig(64, 4, 2, 2) (71425 parameters)
+Training: TrainConfig(25, 1024, 0.0015, :cosine, 5000, 50000, 50000, 42, :gpu, true, 200000, true)
+Run directory: /home/users/b/d/bdubois/algo-in-data/runs/small-gpu-7JxzAw
+Preparing data...
+Year 1977: 12 verified games
+Year 1978: 7 verified games
+Year 1979: 10 verified games
+Year 1980: 155 verified games
+Year 1981: 143 verified games
+Year 1982: 108 verified games
+Year 1983: 193 verified games
+Year 1984: 560 verified games
+Year 1985: 928 verified games
+Year 1986: 1396 verified games
+Year 1987: 1339 verified games
+Year 1988: 1756 verified games
+Year 1989: 2107 verified games
+Year 1990: 2887 verified games
+Year 1991: 3036 verified games
+Year 1992: 3218 verified games
+Year 1993: 3355 verified games
+Year 1994: 4183 verified games
+Year 1995: 4801 verified games
+Year 1996: 5695 verified games
+Year 1997: 7491 verified games
+Year 1998: 7910 verified games
+Year 1999: 7515 verified games
+Year 2000: 4103 verified games
+Year 2001: 5455 verified games
+Year 2002: 5308 verified games
+Year 2003: 3768 verified games
+Year 2004: 8981 verified games
+Year 2005: 4083 verified games
+Year 2006: 2859 verified games
+Year 2007: 2401 verified games
+Year 2008: 2158 verified games
+Year 2009: 4233 verified games
+Year 2010: 2099 verified games
+Year 2011: 1841 verified games
+Year 2012: 2147 verified games
+Year 2013: 2336 verified games
+Year 2014: 1762 verified games
+Year 2015: 1869 verified games
+Year 2016: 1972 verified games
+Year 2017: 2378 verified games
+Year 2018: 2329 verified games
+Year 2019: 1905 verified games
+Year 2020: 868 verified games
+Year 2021: 667 verified games
+Year 2022: 1338 verified games
+Year 2023: 2402 verified games
+Year 2024: 2803 verified games
+Year 2025: 2821 verified games
+Samples stored compactly: 278.0 MiB
+Data ready in 631.4s: 7210791 train, 400583 validation, 400654 test positions
+epoch=0: Evaluating training and validation losses...
+Evaluation took 7.1s
+(epoch = 0, train_loss = 1.9465720402526856, validation_loss = 1.9387328312301635, validation_accuracy = 0.19266, validation_accuracy_all = 0.190625, learning_rate = 0.0015, training_seconds = 0.0)
+epoch=0 games against the bots:
+random       W/D/L 38/9/57 | score 40.9% | black 39.4%  white 42.3% | f5 44.2%  c4 32.7%  e6 42.3%  d3 44.2%
+greedy       W/D/L 32/3/69 | score 32.2% | black 26.9%  white 37.5% | f5 13.5%  c4 32.7%  e6 36.5%  d3 46.2%
+positional   W/D/L 4/4/96 | score 5.8% | black 4.8%  white 6.7% | f5 11.5%  c4 5.8%  e6 1.9%  d3 3.8%
+mobility     W/D/L 13/2/89 | score 13.5% | black 12.5%  white 14.4% | f5 19.2%  c4 0.0%  e6 11.5%  d3 23.1%
+minimax-3    W/D/L 16/2/86 | score 16.3% | black 24.0%  white 8.7% | f5 26.9%  c4 9.6%  e6 7.7%  d3 21.2%
+epoch=1 positions=200704/7210791
+epoch=1 positions=401408/7210791
+epoch=1 positions=602112/7210791
+epoch=1 positions=802816/7210791
+epoch=1 positions=1003520/7210791
+epoch=1 positions=1204224/7210791
+epoch=1 positions=1404928/7210791
+epoch=1 positions=1605632/7210791
+epoch=1 positions=1806336/7210791
+epoch=1 positions=2007040/7210791
+epoch=1 positions=2207744/7210791
+epoch=1 positions=2408448/7210791
+epoch=1 positions=2609152/7210791
+epoch=1 positions=2809856/7210791
+epoch=1 positions=3010560/7210791
+epoch=1 positions=3211264/7210791
+epoch=1 positions=3411968/7210791
+epoch=1 positions=3612672/7210791
+epoch=1 positions=3813376/7210791
+epoch=1 positions=4014080/7210791
+epoch=1 positions=4214784/7210791
+epoch=1 positions=4415488/7210791
+epoch=1 positions=4616192/7210791
+epoch=1 positions=4816896/7210791
+epoch=1 positions=5017600/7210791
+epoch=1 positions=5218304/7210791
+epoch=1 positions=5419008/7210791
+epoch=1 positions=5619712/7210791
+epoch=1 positions=5820416/7210791
+epoch=1 positions=6021120/7210791
+epoch=1 positions=6221824/7210791
+epoch=1 positions=6422528/7210791
+epoch=1 positions=6623232/7210791
+epoch=1 positions=6823936/7210791
+epoch=1 positions=7024640/7210791
+epoch=1 positions=7210791/7210791
+epoch=1: Evaluating training and validation losses...
+Evaluation took 3.5s
+(epoch = 1, train_loss = 1.4493211623764037, validation_loss = 1.4520219441223146, validation_accuracy = 0.44516, validation_accuracy_all = 0.447795, learning_rate = 0.0014995253342077709, training_seconds = 279.7623847)
+epoch=2 positions=200704/7210791
+epoch=2 positions=401408/7210791
+epoch=2 positions=602112/7210791
+epoch=2 positions=802816/7210791
+epoch=2 positions=1003520/7210791
+epoch=2 positions=1204224/7210791
+epoch=2 positions=1404928/7210791
+epoch=2 positions=1605632/7210791
+epoch=2 positions=1806336/7210791
+epoch=2 positions=2007040/7210791
+epoch=2 positions=2207744/7210791
+epoch=2 positions=2408448/7210791
+epoch=2 positions=2609152/7210791
+epoch=2 positions=2809856/7210791
+epoch=2 positions=3010560/7210791
+epoch=2 positions=3211264/7210791
+epoch=2 positions=3411968/7210791
+epoch=2 positions=3612672/7210791
+epoch=2 positions=3813376/7210791
+epoch=2 positions=4014080/7210791
+epoch=2 positions=4214784/7210791
+epoch=2 positions=4415488/7210791
+epoch=2 positions=4616192/7210791
+epoch=2 positions=4816896/7210791
+epoch=2 positions=5017600/7210791
+epoch=2 positions=5218304/7210791
+epoch=2 positions=5419008/7210791
+epoch=2 positions=5619712/7210791
+epoch=2 positions=5820416/7210791
+epoch=2 positions=6021120/7210791
+epoch=2 positions=6221824/7210791
+epoch=2 positions=6422528/7210791
+epoch=2 positions=6623232/7210791
+epoch=2 positions=6823936/7210791
+epoch=2 positions=7024640/7210791
+epoch=2 positions=7210791/7210791
+epoch=2: Evaluating training and validation losses...
+Evaluation took 3.5s
+(epoch = 2, train_loss = 1.3388915811920166, validation_loss = 1.3432754790878296, validation_accuracy = 0.48598, validation_accuracy_all = 0.49334, learning_rate = 0.001490627100464049, training_seconds = 531.770206005)
+epoch=3 positions=200704/7210791
+epoch=3 positions=401408/7210791
+epoch=3 positions=602112/7210791
+epoch=3 positions=802816/7210791
+epoch=3 positions=1003520/7210791
+epoch=3 positions=1204224/7210791
+epoch=3 positions=1404928/7210791
+epoch=3 positions=1605632/7210791
+epoch=3 positions=1806336/7210791
+epoch=3 positions=2007040/7210791
+epoch=3 positions=2207744/7210791
+epoch=3 positions=2408448/7210791
+epoch=3 positions=2609152/7210791
+epoch=3 positions=2809856/7210791
+epoch=3 positions=3010560/7210791
+epoch=3 positions=3211264/7210791
+epoch=3 positions=3411968/7210791
+epoch=3 positions=3612672/7210791
+epoch=3 positions=3813376/7210791
+epoch=3 positions=4014080/7210791
+epoch=3 positions=4214784/7210791
+epoch=3 positions=4415488/7210791
+epoch=3 positions=4616192/7210791
+epoch=3 positions=4816896/7210791
+epoch=3 positions=5017600/7210791
+epoch=3 positions=5218304/7210791
+epoch=3 positions=5419008/7210791
+epoch=3 positions=5619712/7210791
+epoch=3 positions=5820416/7210791
+epoch=3 positions=6021120/7210791
+epoch=3 positions=6221824/7210791
+epoch=3 positions=6422528/7210791
+epoch=3 positions=6623232/7210791
+epoch=3 positions=6823936/7210791
+epoch=3 positions=7024640/7210791
+epoch=3 positions=7210791/7210791
+epoch=3: Evaluating training and validation losses...
+Evaluation took 3.5s
+(epoch = 3, train_loss = 1.2912827152252198, validation_loss = 1.2904643159484863, validation_accuracy = 0.51056, validation_accuracy_all = 0.511915, learning_rate = 0.0014706097284149927, training_seconds = 782.869012896)
+epoch=4 positions=200704/7210791
+epoch=4 positions=401408/7210791
+epoch=4 positions=602112/7210791
+epoch=4 positions=802816/7210791
+epoch=4 positions=1003520/7210791
+epoch=4 positions=1204224/7210791
+epoch=4 positions=1404928/7210791
+epoch=4 positions=1605632/7210791
+epoch=4 positions=1806336/7210791
+epoch=4 positions=2007040/7210791
+epoch=4 positions=2207744/7210791
+epoch=4 positions=2408448/7210791
+epoch=4 positions=2609152/7210791
+epoch=4 positions=2809856/7210791
+epoch=4 positions=3010560/7210791
+epoch=4 positions=3211264/7210791
+epoch=4 positions=3411968/7210791
+epoch=4 positions=3612672/7210791
+epoch=4 positions=3813376/7210791
+epoch=4 positions=4014080/7210791
+epoch=4 positions=4214784/7210791
+epoch=4 positions=4415488/7210791
+epoch=4 positions=4616192/7210791
+epoch=4 positions=4816896/7210791
+epoch=4 positions=5017600/7210791
+epoch=4 positions=5218304/7210791
+epoch=4 positions=5419008/7210791
+epoch=4 positions=5619712/7210791
+epoch=4 positions=5820416/7210791
+epoch=4 positions=6021120/7210791
+epoch=4 positions=6221824/7210791
+epoch=4 positions=6422528/7210791
+epoch=4 positions=6623232/7210791
+epoch=4 positions=6823936/7210791
+epoch=4 positions=7024640/7210791
+epoch=4 positions=7210791/7210791
+epoch=4: Evaluating training and validation losses...
+Evaluation took 3.5s
+(epoch = 4, train_loss = 1.2470052140426635, validation_loss = 1.2490239265823364, validation_accuracy = 0.51894, validation_accuracy_all = 0.526285, learning_rate = 0.0014398076033765965, training_seconds = 1033.234750285)
+epoch=5 positions=200704/7210791
+epoch=5 positions=401408/7210791
+epoch=5 positions=602112/7210791
+epoch=5 positions=802816/7210791
+epoch=5 positions=1003520/7210791
+epoch=5 positions=1204224/7210791
+epoch=5 positions=1404928/7210791
+epoch=5 positions=1605632/7210791
+epoch=5 positions=1806336/7210791
+epoch=5 positions=2007040/7210791
+epoch=5 positions=2207744/7210791
+epoch=5 positions=2408448/7210791
+epoch=5 positions=2609152/7210791
+epoch=5 positions=2809856/7210791
+epoch=5 positions=3010560/7210791
+epoch=5 positions=3211264/7210791
+epoch=5 positions=3411968/7210791
+epoch=5 positions=3612672/7210791
+epoch=5 positions=3813376/7210791
+epoch=5 positions=4014080/7210791
+epoch=5 positions=4214784/7210791
+epoch=5 positions=4415488/7210791
+epoch=5 positions=4616192/7210791
+epoch=5 positions=4816896/7210791
+epoch=5 positions=5017600/7210791
+epoch=5 positions=5218304/7210791
+epoch=5 positions=5419008/7210791
+epoch=5 positions=5619712/7210791
+epoch=5 positions=5820416/7210791
+epoch=5 positions=6021120/7210791
+epoch=5 positions=6221824/7210791
+epoch=5 positions=6422528/7210791
+epoch=5 positions=6623232/7210791
+epoch=5 positions=6823936/7210791
+epoch=5 positions=7024640/7210791
+epoch=5 positions=7210791/7210791
+epoch=5: Evaluating training and validation losses...
+Evaluation took 3.4s
+(epoch = 5, train_loss = 1.226451035194397, validation_loss = 1.2310933406829834, validation_accuracy = 0.52768, validation_accuracy_all = 0.53419, learning_rate = 0.0013987352673321437, training_seconds = 1281.084033073)
+epoch=5 games against the bots:
+random       W/D/L 103/0/1 | score 99.0% | black 98.1%  white 100.0% | f5 100.0%  c4 100.0%  e6 100.0%  d3 96.2%
+greedy       W/D/L 82/0/22 | score 78.8% | black 82.7%  white 75.0% | f5 73.1%  c4 88.5%  e6 88.5%  d3 65.4%
+positional   W/D/L 88/1/15 | score 85.1% | black 78.8%  white 91.3% | f5 94.2%  c4 73.1%  e6 92.3%  d3 80.8%
+mobility     W/D/L 96/1/7 | score 92.8% | black 91.3%  white 94.2% | f5 92.3%  c4 92.3%  e6 94.2%  d3 92.3%
+minimax-3    W/D/L 68/1/35 | score 65.9% | black 72.1%  white 59.6% | f5 73.1%  c4 59.6%  e6 65.4%  d3 65.4%
+epoch=6 positions=200704/7210791
+epoch=6 positions=401408/7210791
+epoch=6 positions=602112/7210791
+epoch=6 positions=802816/7210791
+epoch=6 positions=1003520/7210791
+epoch=6 positions=1204224/7210791
+epoch=6 positions=1404928/7210791
+epoch=6 positions=1605632/7210791
+epoch=6 positions=1806336/7210791
+epoch=6 positions=2007040/7210791
+epoch=6 positions=2207744/7210791
+epoch=6 positions=2408448/7210791
+epoch=6 positions=2609152/7210791
+epoch=6 positions=2809856/7210791
+epoch=6 positions=3010560/7210791
+epoch=6 positions=3211264/7210791
+epoch=6 positions=3411968/7210791
+epoch=6 positions=3612672/7210791
+epoch=6 positions=3813376/7210791
+epoch=6 positions=4014080/7210791
+epoch=6 positions=4214784/7210791
+epoch=6 positions=4415488/7210791
+epoch=6 positions=4616192/7210791
+epoch=6 positions=4816896/7210791
+epoch=6 positions=5017600/7210791
+epoch=6 positions=5218304/7210791
+epoch=6 positions=5419008/7210791
+epoch=6 positions=5619712/7210791
+epoch=6 positions=5820416/7210791
+epoch=6 positions=6021120/7210791
+epoch=6 positions=6221824/7210791
+epoch=6 positions=6422528/7210791
+epoch=6 positions=6623232/7210791
+epoch=6 positions=6823936/7210791
+epoch=6 positions=7024640/7210791
+epoch=6 positions=7210791/7210791
+epoch=6: Evaluating training and validation losses...
+Evaluation took 3.4s
+(epoch = 6, train_loss = 1.2053443941116333, validation_loss = 1.2087043557739259, validation_accuracy = 0.53276, validation_accuracy_all = 0.540315, learning_rate = 0.0013480788236339212, training_seconds = 1529.055350484)
+epoch=7 positions=200704/7210791
+epoch=7 positions=401408/7210791
+epoch=7 positions=602112/7210791
+epoch=7 positions=802816/7210791
+epoch=7 positions=1003520/7210791
+epoch=7 positions=1204224/7210791
+epoch=7 positions=1404928/7210791
+epoch=7 positions=1605632/7210791
+epoch=7 positions=1806336/7210791
+epoch=7 positions=2007040/7210791
+epoch=7 positions=2207744/7210791
+epoch=7 positions=2408448/7210791
+epoch=7 positions=2609152/7210791
+epoch=7 positions=2809856/7210791
+epoch=7 positions=3010560/7210791
+epoch=7 positions=3211264/7210791
+epoch=7 positions=3411968/7210791
+epoch=7 positions=3612672/7210791
+epoch=7 positions=3813376/7210791
+epoch=7 positions=4014080/7210791
+epoch=7 positions=4214784/7210791
+epoch=7 positions=4415488/7210791
+epoch=7 positions=4616192/7210791
+epoch=7 positions=4816896/7210791
+epoch=7 positions=5017600/7210791
+epoch=7 positions=5218304/7210791
+epoch=7 positions=5419008/7210791
+epoch=7 positions=5619712/7210791
+epoch=7 positions=5820416/7210791
+epoch=7 positions=6021120/7210791
+epoch=7 positions=6221824/7210791
+epoch=7 positions=6422528/7210791
+epoch=7 positions=6623232/7210791
+epoch=7 positions=6823936/7210791
+epoch=7 positions=7024640/7210791
+epoch=7 positions=7210791/7210791
+epoch=7: Evaluating training and validation losses...
+Evaluation took 3.4s
+(epoch = 7, train_loss = 1.1884125388336182, validation_loss = 1.1927689443206788, validation_accuracy = 0.53966, validation_accuracy_all = 0.5459700000000001, learning_rate = 0.0012886844758141236, training_seconds = 1776.899469563)
+epoch=8 positions=200704/7210791
+epoch=8 positions=401408/7210791
+epoch=8 positions=602112/7210791
+epoch=8 positions=802816/7210791
+epoch=8 positions=1003520/7210791
+epoch=8 positions=1204224/7210791
+epoch=8 positions=1404928/7210791
+epoch=8 positions=1605632/7210791
+epoch=8 positions=1806336/7210791
+epoch=8 positions=2007040/7210791
+epoch=8 positions=2207744/7210791
+epoch=8 positions=2408448/7210791
+epoch=8 positions=2609152/7210791
+epoch=8 positions=2809856/7210791
+epoch=8 positions=3010560/7210791
+epoch=8 positions=3211264/7210791
+epoch=8 positions=3411968/7210791
+epoch=8 positions=3612672/7210791
+epoch=8 positions=3813376/7210791
+epoch=8 positions=4014080/7210791
+epoch=8 positions=4214784/7210791
+epoch=8 positions=4415488/7210791
+epoch=8 positions=4616192/7210791
+epoch=8 positions=4816896/7210791
+epoch=8 positions=5017600/7210791
+epoch=8 positions=5218304/7210791
+epoch=8 positions=5419008/7210791
+epoch=8 positions=5619712/7210791
+epoch=8 positions=5820416/7210791
+epoch=8 positions=6021120/7210791
+epoch=8 positions=6221824/7210791
+epoch=8 positions=6422528/7210791
+epoch=8 positions=6623232/7210791
+epoch=8 positions=6823936/7210791
+epoch=8 positions=7024640/7210791
+epoch=8 positions=7210791/7210791
+epoch=8: Evaluating training and validation losses...
+Evaluation took 3.4s
+(epoch = 8, train_loss = 1.1703944731521607, validation_loss = 1.1775754488754273, validation_accuracy = 0.56594, validation_accuracy_all = 0.550735, learning_rate = 0.001221544391961314, training_seconds = 2026.263288523)
+epoch=9 positions=200704/7210791
+epoch=9 positions=401408/7210791
+epoch=9 positions=602112/7210791
+epoch=9 positions=802816/7210791
+epoch=9 positions=1003520/7210791
+epoch=9 positions=1204224/7210791
+epoch=9 positions=1404928/7210791
+epoch=9 positions=1605632/7210791
+epoch=9 positions=1806336/7210791
+epoch=9 positions=2007040/7210791
+epoch=9 positions=2207744/7210791
+epoch=9 positions=2408448/7210791
+epoch=9 positions=2609152/7210791
+epoch=9 positions=2809856/7210791
+epoch=9 positions=3010560/7210791
+epoch=9 positions=3211264/7210791
+epoch=9 positions=3411968/7210791
+epoch=9 positions=3612672/7210791
+epoch=9 positions=3813376/7210791
+epoch=9 positions=4014080/7210791
+epoch=9 positions=4214784/7210791
+epoch=9 positions=4415488/7210791
+epoch=9 positions=4616192/7210791
+epoch=9 positions=4816896/7210791
+epoch=9 positions=5017600/7210791
+epoch=9 positions=5218304/7210791
+epoch=9 positions=5419008/7210791
+epoch=9 positions=5619712/7210791
+epoch=9 positions=5820416/7210791
+epoch=9 positions=6021120/7210791
+epoch=9 positions=6221824/7210791
+epoch=9 positions=6422528/7210791
+epoch=9 positions=6623232/7210791
+epoch=9 positions=6823936/7210791
+epoch=9 positions=7024640/7210791
+epoch=9 positions=7210791/7210791
+epoch=9: Evaluating training and validation losses...
+Evaluation took 3.4s
+(epoch = 9, train_loss = 1.161696933517456, validation_loss = 1.1706439456176758, validation_accuracy = 0.54736, validation_accuracy_all = 0.5543699999999999, learning_rate = 0.0011477801307945871, training_seconds = 2275.007805846)
+epoch=10 positions=200704/7210791
+epoch=10 positions=401408/7210791
+epoch=10 positions=602112/7210791
+epoch=10 positions=802816/7210791
+epoch=10 positions=1003520/7210791
+epoch=10 positions=1204224/7210791
+epoch=10 positions=1404928/7210791
+epoch=10 positions=1605632/7210791
+epoch=10 positions=1806336/7210791
+epoch=10 positions=2007040/7210791
+epoch=10 positions=2207744/7210791
+epoch=10 positions=2408448/7210791
+epoch=10 positions=2609152/7210791
+epoch=10 positions=2809856/7210791
+epoch=10 positions=3010560/7210791
+epoch=10 positions=3211264/7210791
+epoch=10 positions=3411968/7210791
+epoch=10 positions=3612672/7210791
+epoch=10 positions=3813376/7210791
+epoch=10 positions=4014080/7210791
+epoch=10 positions=4214784/7210791
+epoch=10 positions=4415488/7210791
+epoch=10 positions=4616192/7210791
+epoch=10 positions=4816896/7210791
+epoch=10 positions=5017600/7210791
+epoch=10 positions=5218304/7210791
+epoch=10 positions=5419008/7210791
+epoch=10 positions=5619712/7210791
+epoch=10 positions=5820416/7210791
+epoch=10 positions=6021120/7210791
+epoch=10 positions=6221824/7210791
+epoch=10 positions=6422528/7210791
+epoch=10 positions=6623232/7210791
+epoch=10 positions=6823936/7210791
+epoch=10 positions=7024640/7210791
+epoch=10 positions=7210791/7210791
+epoch=10: Evaluating training and validation losses...
+Evaluation took 3.5s
+(epoch = 10, train_loss = 1.1500934761810302, validation_loss = 1.1570721097183227, validation_accuracy = 0.55604, validation_accuracy_all = 0.558525, learning_rate = 0.0010686239062988182, training_seconds = 2523.221284811)
+epoch=10 games against the bots:
+random       W/D/L 104/0/0 | score 100.0% | black 100.0%  white 100.0% | f5 100.0%  c4 100.0%  e6 100.0%  d3 100.0%
+greedy       W/D/L 76/1/27 | score 73.6% | black 70.2%  white 76.9% | f5 73.1%  c4 78.8%  e6 65.4%  d3 76.9%
+positional   W/D/L 94/0/10 | score 90.4% | black 98.1%  white 82.7% | f5 96.2%  c4 92.3%  e6 88.5%  d3 84.6%
+mobility     W/D/L 99/0/5 | score 95.2% | black 94.2%  white 96.2% | f5 96.2%  c4 100.0%  e6 96.2%  d3 88.5%
+minimax-3    W/D/L 73/0/31 | score 70.2% | black 65.4%  white 75.0% | f5 69.2%  c4 76.9%  e6 69.2%  d3 65.4%
+epoch=11 positions=200704/7210791
+epoch=11 positions=401408/7210791
+epoch=11 positions=602112/7210791
+epoch=11 positions=802816/7210791
+epoch=11 positions=1003520/7210791
+epoch=11 positions=1204224/7210791
+epoch=11 positions=1404928/7210791
+epoch=11 positions=1605632/7210791
+epoch=11 positions=1806336/7210791
+epoch=11 positions=2007040/7210791
+epoch=11 positions=2207744/7210791
+epoch=11 positions=2408448/7210791
+epoch=11 positions=2609152/7210791
+epoch=11 positions=2809856/7210791
+epoch=11 positions=3010560/7210791
+epoch=11 positions=3211264/7210791
+epoch=11 positions=3411968/7210791
+epoch=11 positions=3612672/7210791
+epoch=11 positions=3813376/7210791
+epoch=11 positions=4014080/7210791
+epoch=11 positions=4214784/7210791
+epoch=11 positions=4415488/7210791
+epoch=11 positions=4616192/7210791
+epoch=11 positions=4816896/7210791
+epoch=11 positions=5017600/7210791
+epoch=11 positions=5218304/7210791
+epoch=11 positions=5419008/7210791
+epoch=11 positions=5619712/7210791
+epoch=11 positions=5820416/7210791
+epoch=11 positions=6021120/7210791
+epoch=11 positions=6221824/7210791
+epoch=11 positions=6422528/7210791
+epoch=11 positions=6623232/7210791
+epoch=11 positions=6823936/7210791
+epoch=11 positions=7024640/7210791
+epoch=11 positions=7210791/7210791
+epoch=11: Evaluating training and validation losses...
+Evaluation took 3.5s
+(epoch = 11, train_loss = 1.1471596085739135, validation_loss = 1.1503099604415894, validation_accuracy = 0.55326, validation_accuracy_all = 0.56113, learning_rate = 0.0009853980038906957, training_seconds = 2771.472143987)
+epoch=12 positions=200704/7210791
+epoch=12 positions=401408/7210791
+epoch=12 positions=602112/7210791
+epoch=12 positions=802816/7210791
+epoch=12 positions=1003520/7210791
+epoch=12 positions=1204224/7210791
+epoch=12 positions=1404928/7210791
+epoch=12 positions=1605632/7210791
+epoch=12 positions=1806336/7210791
+epoch=12 positions=2007040/7210791
+epoch=12 positions=2207744/7210791
+epoch=12 positions=2408448/7210791
+epoch=12 positions=2609152/7210791
+epoch=12 positions=2809856/7210791
+epoch=12 positions=3010560/7210791
+epoch=12 positions=3211264/7210791
+epoch=12 positions=3411968/7210791
+epoch=12 positions=3612672/7210791
+epoch=12 positions=3813376/7210791
+epoch=12 positions=4014080/7210791
+epoch=12 positions=4214784/7210791
+epoch=12 positions=4415488/7210791
+epoch=12 positions=4616192/7210791
+epoch=12 positions=4816896/7210791
+epoch=12 positions=5017600/7210791
+epoch=12 positions=5218304/7210791
+epoch=12 positions=5419008/7210791
+epoch=12 positions=5619712/7210791
+epoch=12 positions=5820416/7210791
+epoch=12 positions=6021120/7210791
+epoch=12 positions=6221824/7210791
+epoch=12 positions=6422528/7210791
+epoch=12 positions=6623232/7210791
+epoch=12 positions=6823936/7210791
+epoch=12 positions=7024640/7210791
+epoch=12 positions=7210791/7210791
+epoch=12: Evaluating training and validation losses...
+Evaluation took 3.4s
+(epoch = 12, train_loss = 1.1382944146347045, validation_loss = 1.1423942975234986, validation_accuracy = 0.55672, validation_accuracy_all = 0.56353, learning_rate = 0.0008994926919634648, training_seconds = 3021.026257204)
+epoch=13 positions=200704/7210791
+epoch=13 positions=401408/7210791
+epoch=13 positions=602112/7210791
+epoch=13 positions=802816/7210791
+epoch=13 positions=1003520/7210791
+epoch=13 positions=1204224/7210791
+epoch=13 positions=1404928/7210791
+epoch=13 positions=1605632/7210791
+epoch=13 positions=1806336/7210791
+epoch=13 positions=2007040/7210791
+epoch=13 positions=2207744/7210791
+epoch=13 positions=2408448/7210791
+epoch=13 positions=2609152/7210791
+epoch=13 positions=2809856/7210791
+epoch=13 positions=3010560/7210791
+epoch=13 positions=3211264/7210791
+epoch=13 positions=3411968/7210791
+epoch=13 positions=3612672/7210791
+epoch=13 positions=3813376/7210791
+epoch=13 positions=4014080/7210791
+epoch=13 positions=4214784/7210791
+epoch=13 positions=4415488/7210791
+epoch=13 positions=4616192/7210791
+epoch=13 positions=4816896/7210791
+epoch=13 positions=5017600/7210791
+epoch=13 positions=5218304/7210791
+epoch=13 positions=5419008/7210791
+epoch=13 positions=5619712/7210791
+epoch=13 positions=5820416/7210791
+epoch=13 positions=6021120/7210791
+epoch=13 positions=6221824/7210791
+epoch=13 positions=6422528/7210791
+epoch=13 positions=6623232/7210791
+epoch=13 positions=6823936/7210791
+epoch=13 positions=7024640/7210791
+epoch=13 positions=7210791/7210791
+epoch=13: Evaluating training and validation losses...
+Evaluation took 3.4s
+(epoch = 13, train_loss = 1.1287957040405274, validation_loss = 1.1325409379196167, validation_accuracy = 0.56718, validation_accuracy_all = 0.567045, learning_rate = 0.0008123429977926307, training_seconds = 3270.269756173)
+epoch=14 positions=200704/7210791
+epoch=14 positions=401408/7210791
+epoch=14 positions=602112/7210791
+epoch=14 positions=802816/7210791
+epoch=14 positions=1003520/7210791
+epoch=14 positions=1204224/7210791
+epoch=14 positions=1404928/7210791
+epoch=14 positions=1605632/7210791
+epoch=14 positions=1806336/7210791
+epoch=14 positions=2007040/7210791
+epoch=14 positions=2207744/7210791
+epoch=14 positions=2408448/7210791
+epoch=14 positions=2609152/7210791
+epoch=14 positions=2809856/7210791
+epoch=14 positions=3010560/7210791
+epoch=14 positions=3211264/7210791
+epoch=14 positions=3411968/7210791
+epoch=14 positions=3612672/7210791
+epoch=14 positions=3813376/7210791
+epoch=14 positions=4014080/7210791
+epoch=14 positions=4214784/7210791
+epoch=14 positions=4415488/7210791
+epoch=14 positions=4616192/7210791
+epoch=14 positions=4816896/7210791
+epoch=14 positions=5017600/7210791
+epoch=14 positions=5218304/7210791
+epoch=14 positions=5419008/7210791
+epoch=14 positions=5619712/7210791
+epoch=14 positions=5820416/7210791
+epoch=14 positions=6021120/7210791
+epoch=14 positions=6221824/7210791
+epoch=14 positions=6422528/7210791
+epoch=14 positions=6623232/7210791
+epoch=14 positions=6823936/7210791
+epoch=14 positions=7024640/7210791
+epoch=14 positions=7210791/7210791
+epoch=14: Evaluating training and validation losses...
+Evaluation took 3.4s
+(epoch = 14, train_loss = 1.1263576567459106, validation_loss = 1.1319733198547364, validation_accuracy = 0.56058, validation_accuracy_all = 0.56717, learning_rate = 0.0007254047357554592, training_seconds = 3519.185219239)
+epoch=15 positions=200704/7210791
+epoch=15 positions=401408/7210791
+epoch=15 positions=602112/7210791
+epoch=15 positions=802816/7210791
+epoch=15 positions=1003520/7210791
+epoch=15 positions=1204224/7210791
+epoch=15 positions=1404928/7210791
+epoch=15 positions=1605632/7210791
+epoch=15 positions=1806336/7210791
+epoch=15 positions=2007040/7210791
+epoch=15 positions=2207744/7210791
+epoch=15 positions=2408448/7210791
+epoch=15 positions=2609152/7210791
+epoch=15 positions=2809856/7210791
+epoch=15 positions=3010560/7210791
+epoch=15 positions=3211264/7210791
+epoch=15 positions=3411968/7210791
+epoch=15 positions=3612672/7210791
+epoch=15 positions=3813376/7210791
+epoch=15 positions=4014080/7210791
+epoch=15 positions=4214784/7210791
+epoch=15 positions=4415488/7210791
+epoch=15 positions=4616192/7210791
+epoch=15 positions=4816896/7210791
+epoch=15 positions=5017600/7210791
+epoch=15 positions=5218304/7210791
+epoch=15 positions=5419008/7210791
+epoch=15 positions=5619712/7210791
+epoch=15 positions=5820416/7210791
+epoch=15 positions=6021120/7210791
+epoch=15 positions=6221824/7210791
+epoch=15 positions=6422528/7210791
+epoch=15 positions=6623232/7210791
+epoch=15 positions=6823936/7210791
+epoch=15 positions=7024640/7210791
+epoch=15 positions=7210791/7210791
+epoch=15: Evaluating training and validation losses...
+Evaluation took 3.4s
+(epoch = 15, train_loss = 1.1234306240081786, validation_loss = 1.1256964056015015, validation_accuracy = 0.56942, validation_accuracy_all = 0.570525, learning_rate = 0.0006401301883070101, training_seconds = 3768.5114585260003)
+epoch=15 games against the bots:
+random       W/D/L 104/0/0 | score 100.0% | black 100.0%  white 100.0% | f5 100.0%  c4 100.0%  e6 100.0%  d3 100.0%
+greedy       W/D/L 81/1/22 | score 78.4% | black 82.7%  white 74.0% | f5 84.6%  c4 76.9%  e6 76.9%  d3 75.0%
+positional   W/D/L 94/1/9 | score 90.9% | black 85.6%  white 96.2% | f5 94.2%  c4 84.6%  e6 92.3%  d3 92.3%
+mobility     W/D/L 99/0/5 | score 95.2% | black 98.1%  white 92.3% | f5 92.3%  c4 92.3%  e6 100.0%  d3 96.2%
+minimax-3    W/D/L 77/1/26 | score 74.5% | black 75.0%  white 74.0% | f5 84.6%  c4 73.1%  e6 65.4%  d3 75.0%
+epoch=16 positions=200704/7210791
+epoch=16 positions=401408/7210791
+epoch=16 positions=602112/7210791
+epoch=16 positions=802816/7210791
+epoch=16 positions=1003520/7210791
+epoch=16 positions=1204224/7210791
+epoch=16 positions=1404928/7210791
+epoch=16 positions=1605632/7210791
+epoch=16 positions=1806336/7210791
+epoch=16 positions=2007040/7210791
+epoch=16 positions=2207744/7210791
+epoch=16 positions=2408448/7210791
+epoch=16 positions=2609152/7210791
+epoch=16 positions=2809856/7210791
+epoch=16 positions=3010560/7210791
+epoch=16 positions=3211264/7210791
+epoch=16 positions=3411968/7210791
+epoch=16 positions=3612672/7210791
+epoch=16 positions=3813376/7210791
+epoch=16 positions=4014080/7210791
+epoch=16 positions=4214784/7210791
+epoch=16 positions=4415488/7210791
+epoch=16 positions=4616192/7210791
+epoch=16 positions=4816896/7210791
+epoch=16 positions=5017600/7210791
+epoch=16 positions=5218304/7210791
+epoch=16 positions=5419008/7210791
+epoch=16 positions=5619712/7210791
+epoch=16 positions=5820416/7210791
+epoch=16 positions=6021120/7210791
+epoch=16 positions=6221824/7210791
+epoch=16 positions=6422528/7210791
+epoch=16 positions=6623232/7210791
+epoch=16 positions=6823936/7210791
+epoch=16 positions=7024640/7210791
+epoch=16 positions=7210791/7210791
+epoch=16: Evaluating training and validation losses...
+Evaluation took 3.4s
+(epoch = 16, train_loss = 1.1170792572784425, validation_loss = 1.1214725007247925, validation_accuracy = 0.57066, validation_accuracy_all = 0.572395, learning_rate = 0.0005579438459560739, training_seconds = 4018.1531423260003)
+epoch=17 positions=200704/7210791
+epoch=17 positions=401408/7210791
+epoch=17 positions=602112/7210791
+epoch=17 positions=802816/7210791
+epoch=17 positions=1003520/7210791
+epoch=17 positions=1204224/7210791
+epoch=17 positions=1404928/7210791
+epoch=17 positions=1605632/7210791
+epoch=17 positions=1806336/7210791
+epoch=17 positions=2007040/7210791
+epoch=17 positions=2207744/7210791
+epoch=17 positions=2408448/7210791
+epoch=17 positions=2609152/7210791
+epoch=17 positions=2809856/7210791
+epoch=17 positions=3010560/7210791
+epoch=17 positions=3211264/7210791
+epoch=17 positions=3411968/7210791
+epoch=17 positions=3612672/7210791
+epoch=17 positions=3813376/7210791
+epoch=17 positions=4014080/7210791
+epoch=17 positions=4214784/7210791
+epoch=17 positions=4415488/7210791
+epoch=17 positions=4616192/7210791
+epoch=17 positions=4816896/7210791
+epoch=17 positions=5017600/7210791
+epoch=17 positions=5218304/7210791
+epoch=17 positions=5419008/7210791
+epoch=17 positions=5619712/7210791
+epoch=17 positions=5820416/7210791
+epoch=17 positions=6021120/7210791
+epoch=17 positions=6221824/7210791
+epoch=17 positions=6422528/7210791
+epoch=17 positions=6623232/7210791
+epoch=17 positions=6823936/7210791
+epoch=17 positions=7024640/7210791
+epoch=17 positions=7210791/7210791
+epoch=17: Evaluating training and validation losses...
+Evaluation took 3.4s
+(epoch = 17, train_loss = 1.111137734222412, validation_loss = 1.1168404288482665, validation_accuracy = 0.5712, validation_accuracy_all = 0.57327, learning_rate = 0.0004802186114987834, training_seconds = 4266.677723307001)
+epoch=18 positions=200704/7210791
+epoch=18 positions=401408/7210791
+epoch=18 positions=602112/7210791
+epoch=18 positions=802816/7210791
+epoch=18 positions=1003520/7210791
+epoch=18 positions=1204224/7210791
+epoch=18 positions=1404928/7210791
+epoch=18 positions=1605632/7210791
+epoch=18 positions=1806336/7210791
+epoch=18 positions=2007040/7210791
+epoch=18 positions=2207744/7210791
+epoch=18 positions=2408448/7210791
+epoch=18 positions=2609152/7210791
+epoch=18 positions=2809856/7210791
+epoch=18 positions=3010560/7210791
+epoch=18 positions=3211264/7210791
+epoch=18 positions=3411968/7210791
+epoch=18 positions=3612672/7210791
+epoch=18 positions=3813376/7210791
+epoch=18 positions=4014080/7210791
+epoch=18 positions=4214784/7210791
+epoch=18 positions=4415488/7210791
+epoch=18 positions=4616192/7210791
+epoch=18 positions=4816896/7210791
+epoch=18 positions=5017600/7210791
+epoch=18 positions=5218304/7210791
+epoch=18 positions=5419008/7210791
+epoch=18 positions=5619712/7210791
+epoch=18 positions=5820416/7210791
+epoch=18 positions=6021120/7210791
+epoch=18 positions=6221824/7210791
+epoch=18 positions=6422528/7210791
+epoch=18 positions=6623232/7210791
+epoch=18 positions=6823936/7210791
+epoch=18 positions=7024640/7210791
+epoch=18 positions=7210791/7210791
+epoch=18: Evaluating training and validation losses...
+Evaluation took 3.4s
+(epoch = 18, train_loss = 1.1081381632232665, validation_loss = 1.113569335975647, validation_accuracy = 0.56858, validation_accuracy_all = 0.575545, learning_rate = 0.00040825286601238627, training_seconds = 4514.325908071)
+epoch=19 positions=200704/7210791
+epoch=19 positions=401408/7210791
+epoch=19 positions=602112/7210791
+epoch=19 positions=802816/7210791
+epoch=19 positions=1003520/7210791
+epoch=19 positions=1204224/7210791
+epoch=19 positions=1404928/7210791
+epoch=19 positions=1605632/7210791
+epoch=19 positions=1806336/7210791
+epoch=19 positions=2007040/7210791
+epoch=19 positions=2207744/7210791
+epoch=19 positions=2408448/7210791
+epoch=19 positions=2609152/7210791
+epoch=19 positions=2809856/7210791
+epoch=19 positions=3010560/7210791
+epoch=19 positions=3211264/7210791
+epoch=19 positions=3411968/7210791
+epoch=19 positions=3612672/7210791
+epoch=19 positions=3813376/7210791
+epoch=19 positions=4014080/7210791
+epoch=19 positions=4214784/7210791
+epoch=19 positions=4415488/7210791
+epoch=19 positions=4616192/7210791
+epoch=19 positions=4816896/7210791
+epoch=19 positions=5017600/7210791
+epoch=19 positions=5218304/7210791
+epoch=19 positions=5419008/7210791
+epoch=19 positions=5619712/7210791
+epoch=19 positions=5820416/7210791
+epoch=19 positions=6021120/7210791
+epoch=19 positions=6221824/7210791
+epoch=19 positions=6422528/7210791
+epoch=19 positions=6623232/7210791
+epoch=19 positions=6823936/7210791
+epoch=19 positions=7024640/7210791
+epoch=19 positions=7210791/7210791
+epoch=19: Evaluating training and validation losses...
+Evaluation took 3.4s
+(epoch = 19, train_loss = 1.1045590621185302, validation_loss = 1.1107962886047362, validation_accuracy = 0.5691, validation_accuracy_all = 0.575765, learning_rate = 0.0003432487797161411, training_seconds = 4761.935416837)
+epoch=20 positions=200704/7210791
+epoch=20 positions=401408/7210791
+epoch=20 positions=602112/7210791
+epoch=20 positions=802816/7210791
+epoch=20 positions=1003520/7210791
+epoch=20 positions=1204224/7210791
+epoch=20 positions=1404928/7210791
+epoch=20 positions=1605632/7210791
+epoch=20 positions=1806336/7210791
+epoch=20 positions=2007040/7210791
+epoch=20 positions=2207744/7210791
+epoch=20 positions=2408448/7210791
+epoch=20 positions=2609152/7210791
+epoch=20 positions=2809856/7210791
+epoch=20 positions=3010560/7210791
+epoch=20 positions=3211264/7210791
+epoch=20 positions=3411968/7210791
+epoch=20 positions=3612672/7210791
+epoch=20 positions=3813376/7210791
+epoch=20 positions=4014080/7210791
+epoch=20 positions=4214784/7210791
+epoch=20 positions=4415488/7210791
+epoch=20 positions=4616192/7210791
+epoch=20 positions=4816896/7210791
+epoch=20 positions=5017600/7210791
+epoch=20 positions=5218304/7210791
+epoch=20 positions=5419008/7210791
+epoch=20 positions=5619712/7210791
+epoch=20 positions=5820416/7210791
+epoch=20 positions=6021120/7210791
+epoch=20 positions=6221824/7210791
+epoch=20 positions=6422528/7210791
+epoch=20 positions=6623232/7210791
+epoch=20 positions=6823936/7210791
+epoch=20 positions=7024640/7210791
+epoch=20 positions=7210791/7210791
+epoch=20: Evaluating training and validation losses...
+Evaluation took 3.4s
+(epoch = 20, train_loss = 1.1009971882629395, validation_loss = 1.107663671875, validation_accuracy = 0.57372, validation_accuracy_all = 0.576225, learning_rate = 0.00028629223001112755, training_seconds = 5011.297415825)
+epoch=20 games against the bots:
+random       W/D/L 102/1/1 | score 98.6% | black 100.0%  white 97.1% | f5 100.0%  c4 100.0%  e6 100.0%  d3 94.2%
+greedy       W/D/L 81/0/23 | score 77.9% | black 84.6%  white 71.2% | f5 84.6%  c4 80.8%  e6 73.1%  d3 73.1%
+positional   W/D/L 97/0/7 | score 93.3% | black 94.2%  white 92.3% | f5 96.2%  c4 96.2%  e6 92.3%  d3 88.5%
+mobility     W/D/L 101/0/3 | score 97.1% | black 98.1%  white 96.2% | f5 96.2%  c4 100.0%  e6 100.0%  d3 92.3%
+minimax-3    W/D/L 81/0/23 | score 77.9% | black 82.7%  white 73.1% | f5 88.5%  c4 76.9%  e6 73.1%  d3 73.1%
+epoch=21 positions=200704/7210791
+epoch=21 positions=401408/7210791
+epoch=21 positions=602112/7210791
+epoch=21 positions=802816/7210791
+epoch=21 positions=1003520/7210791
+epoch=21 positions=1204224/7210791
+epoch=21 positions=1404928/7210791
+epoch=21 positions=1605632/7210791
+epoch=21 positions=1806336/7210791
+epoch=21 positions=2007040/7210791
+epoch=21 positions=2207744/7210791
+epoch=21 positions=2408448/7210791
+epoch=21 positions=2609152/7210791
+epoch=21 positions=2809856/7210791
+epoch=21 positions=3010560/7210791
+epoch=21 positions=3211264/7210791
+epoch=21 positions=3411968/7210791
+epoch=21 positions=3612672/7210791
+epoch=21 positions=3813376/7210791
+epoch=21 positions=4014080/7210791
+epoch=21 positions=4214784/7210791
+epoch=21 positions=4415488/7210791
+epoch=21 positions=4616192/7210791
+epoch=21 positions=4816896/7210791
+epoch=21 positions=5017600/7210791
+epoch=21 positions=5218304/7210791
+epoch=21 positions=5419008/7210791
+epoch=21 positions=5619712/7210791
+epoch=21 positions=5820416/7210791
+epoch=21 positions=6021120/7210791
+epoch=21 positions=6221824/7210791
+epoch=21 positions=6422528/7210791
+epoch=21 positions=6623232/7210791
+epoch=21 positions=6823936/7210791
+epoch=21 positions=7024640/7210791
+epoch=21 positions=7210791/7210791
+epoch=21: Evaluating training and validation losses...
+Evaluation took 3.4s
+(epoch = 21, train_loss = 1.0993234755706787, validation_loss = 1.1051530073547364, validation_accuracy = 0.57642, validation_accuracy_all = 0.577445, learning_rate = 0.0002383346621632053, training_seconds = 5259.662301896)
+epoch=22 positions=200704/7210791
+epoch=22 positions=401408/7210791
+epoch=22 positions=602112/7210791
+epoch=22 positions=802816/7210791
+epoch=22 positions=1003520/7210791
+epoch=22 positions=1204224/7210791
+epoch=22 positions=1404928/7210791
+epoch=22 positions=1605632/7210791
+epoch=22 positions=1806336/7210791
+epoch=22 positions=2007040/7210791
+epoch=22 positions=2207744/7210791
+epoch=22 positions=2408448/7210791
+epoch=22 positions=2609152/7210791
+epoch=22 positions=2809856/7210791
+epoch=22 positions=3010560/7210791
+epoch=22 positions=3211264/7210791
+epoch=22 positions=3411968/7210791
+epoch=22 positions=3612672/7210791
+epoch=22 positions=3813376/7210791
+epoch=22 positions=4014080/7210791
+epoch=22 positions=4214784/7210791
+epoch=22 positions=4415488/7210791
+epoch=22 positions=4616192/7210791
+epoch=22 positions=4816896/7210791
+epoch=22 positions=5017600/7210791
+epoch=22 positions=5218304/7210791
+epoch=22 positions=5419008/7210791
+epoch=22 positions=5619712/7210791
+epoch=22 positions=5820416/7210791
+epoch=22 positions=6021120/7210791
+epoch=22 positions=6221824/7210791
+epoch=22 positions=6422528/7210791
+epoch=22 positions=6623232/7210791
+epoch=22 positions=6823936/7210791
+epoch=22 positions=7024640/7210791
+epoch=22 positions=7210791/7210791
+epoch=22: Evaluating training and validation losses...
+Evaluation took 3.4s
+(epoch = 22, train_loss = 1.0975309366989137, validation_loss = 1.105138750114441, validation_accuracy = 0.5729, validation_accuracy_all = 0.578835, learning_rate = 0.00020017719564199458, training_seconds = 5507.326384783)
+epoch=23 positions=200704/7210791
+epoch=23 positions=401408/7210791
+epoch=23 positions=602112/7210791
+epoch=23 positions=802816/7210791
+epoch=23 positions=1003520/7210791
+epoch=23 positions=1204224/7210791
+epoch=23 positions=1404928/7210791
+epoch=23 positions=1605632/7210791
+epoch=23 positions=1806336/7210791
+epoch=23 positions=2007040/7210791
+epoch=23 positions=2207744/7210791
+epoch=23 positions=2408448/7210791
+epoch=23 positions=2609152/7210791
+epoch=23 positions=2809856/7210791
+epoch=23 positions=3010560/7210791
+epoch=23 positions=3211264/7210791
+epoch=23 positions=3411968/7210791
+epoch=23 positions=3612672/7210791
+epoch=23 positions=3813376/7210791
+epoch=23 positions=4014080/7210791
+epoch=23 positions=4214784/7210791
+epoch=23 positions=4415488/7210791
+epoch=23 positions=4616192/7210791
+epoch=23 positions=4816896/7210791
+epoch=23 positions=5017600/7210791
+epoch=23 positions=5218304/7210791
+epoch=23 positions=5419008/7210791
+epoch=23 positions=5619712/7210791
+epoch=23 positions=5820416/7210791
+epoch=23 positions=6021120/7210791
+epoch=23 positions=6221824/7210791
+epoch=23 positions=6422528/7210791
+epoch=23 positions=6623232/7210791
+epoch=23 positions=6823936/7210791
+epoch=23 positions=7024640/7210791
+epoch=23 positions=7210791/7210791
+epoch=23: Evaluating training and validation losses...
+Evaluation took 3.4s
+(epoch = 23, train_loss = 1.0951212099838257, validation_loss = 1.1020352343368531, validation_accuracy = 0.57768, validation_accuracy_all = 0.57919, learning_rate = 0.00017245724161560246, training_seconds = 5756.954844851)
+epoch=24 positions=200704/7210791
+epoch=24 positions=401408/7210791
+epoch=24 positions=602112/7210791
+epoch=24 positions=802816/7210791
+epoch=24 positions=1003520/7210791
+epoch=24 positions=1204224/7210791
+epoch=24 positions=1404928/7210791
+epoch=24 positions=1605632/7210791
+epoch=24 positions=1806336/7210791
+epoch=24 positions=2007040/7210791
+epoch=24 positions=2207744/7210791
+epoch=24 positions=2408448/7210791
+epoch=24 positions=2609152/7210791
+epoch=24 positions=2809856/7210791
+epoch=24 positions=3010560/7210791
+epoch=24 positions=3211264/7210791
+epoch=24 positions=3411968/7210791
+epoch=24 positions=3612672/7210791
+epoch=24 positions=3813376/7210791
+epoch=24 positions=4014080/7210791
+epoch=24 positions=4214784/7210791
+epoch=24 positions=4415488/7210791
+epoch=24 positions=4616192/7210791
+epoch=24 positions=4816896/7210791
+epoch=24 positions=5017600/7210791
+epoch=24 positions=5218304/7210791
+epoch=24 positions=5419008/7210791
+epoch=24 positions=5619712/7210791
+epoch=24 positions=5820416/7210791
+epoch=24 positions=6021120/7210791
+epoch=24 positions=6221824/7210791
+epoch=24 positions=6422528/7210791
+epoch=24 positions=6623232/7210791
+epoch=24 positions=6823936/7210791
+epoch=24 positions=7024640/7210791
+epoch=24 positions=7210791/7210791
+epoch=24: Evaluating training and validation losses...
+Evaluation took 3.5s
+(epoch = 24, train_loss = 1.0949727740097046, validation_loss = 1.1023778116989136, validation_accuracy = 0.57206, validation_accuracy_all = 0.579925, learning_rate = 0.00015563785515258327, training_seconds = 6006.414333011)
+epoch=25 positions=200704/7210791
+epoch=25 positions=401408/7210791
+epoch=25 positions=602112/7210791
+epoch=25 positions=802816/7210791
+epoch=25 positions=1003520/7210791
+epoch=25 positions=1204224/7210791
+epoch=25 positions=1404928/7210791
+epoch=25 positions=1605632/7210791
+epoch=25 positions=1806336/7210791
+epoch=25 positions=2007040/7210791
+epoch=25 positions=2207744/7210791
+epoch=25 positions=2408448/7210791
+epoch=25 positions=2609152/7210791
+epoch=25 positions=2809856/7210791
+epoch=25 positions=3010560/7210791
+epoch=25 positions=3211264/7210791
+epoch=25 positions=3411968/7210791
+epoch=25 positions=3612672/7210791
+epoch=25 positions=3813376/7210791
+epoch=25 positions=4014080/7210791
+epoch=25 positions=4214784/7210791
+epoch=25 positions=4415488/7210791
+epoch=25 positions=4616192/7210791
+epoch=25 positions=4816896/7210791
+epoch=25 positions=5017600/7210791
+epoch=25 positions=5218304/7210791
+epoch=25 positions=5419008/7210791
+epoch=25 positions=5619712/7210791
+epoch=25 positions=5820416/7210791
+epoch=25 positions=6021120/7210791
+epoch=25 positions=6221824/7210791
+epoch=25 positions=6422528/7210791
+epoch=25 positions=6623232/7210791
+epoch=25 positions=6823936/7210791
+epoch=25 positions=7024640/7210791
+epoch=25 positions=7210791/7210791
+epoch=25: Evaluating training and validation losses...
+Evaluation took 3.4s
+(epoch = 25, train_loss = 1.0945000789260864, validation_loss = 1.1009757022857667, validation_accuracy = 0.57204, validation_accuracy_all = 0.578835, learning_rate = 0.00015000000000000001, training_seconds = 6255.004074963)
+epoch=25 games against the bots:
+random       W/D/L 101/2/1 | score 98.1% | black 100.0%  white 96.2% | f5 100.0%  c4 100.0%  e6 100.0%  d3 92.3%
+greedy       W/D/L 76/1/27 | score 73.6% | black 78.8%  white 68.3% | f5 80.8%  c4 84.6%  e6 65.4%  d3 63.5%
+positional   W/D/L 97/0/7 | score 93.3% | black 90.4%  white 96.2% | f5 96.2%  c4 92.3%  e6 96.2%  d3 88.5%
+mobility     W/D/L 103/0/1 | score 99.0% | black 100.0%  white 98.1% | f5 100.0%  c4 100.0%  e6 100.0%  d3 96.2%
+minimax-3    W/D/L 83/0/21 | score 79.8% | black 82.7%  white 76.9% | f5 96.2%  c4 80.8%  e6 69.2%  d3 73.1%
+best_epoch              = 25
+validation_loss         = 1.1009757022857667
+validation_accuracy     = 0.57204
+validation_accuracy_all = 0.578835
+test_loss               = 1.108489310643178
+test_accuracy           = 0.5693990325817289
+accuracy by first move: f5 0.5694  c4 0.5693  e6 0.5911  d3 0.5749  | mean 0.5762
+
+Saved model: runs/small-gpu-7JxzAw/best.safetensors
