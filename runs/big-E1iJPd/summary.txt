@@ -1,0 +1,7 @@
+best_epoch              = 0
+validation_loss         = 0.9217342726898193
+validation_accuracy     = 0.64934
+validation_accuracy_all = 0.55879
+test_loss               = 0.922926023342513
+test_accuracy           = 0.6490088704967378
+accuracy by first move: f5 0.649  c4 0.5175  e6 0.5347  d3 0.5307  | mean 0.558
