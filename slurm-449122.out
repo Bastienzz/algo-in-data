@@ -1,0 +1,51 @@
+Julia 1.13.5, device: gpu, BLAS threads: 1, GPU: Tesla V100-PCIE-16GB, fused LayerNorm/softmax: true
+
+=== 1. Overview ===
+size        params boards  forward ms  gradient ms   ratio   ms/board  alloc MiB   GC %   nodes  graph MiB
+small        71425     64        2.87        10.60     3.7      0.166        0.8    6.2     163       94.8
+small        71425    128        2.81        11.21     4.0      0.088        0.8    7.6     163      189.0
+small        71425    256        3.20        12.92     4.0      0.050        0.8    7.7     163      377.4
+small        71425    512        4.92        18.95     3.9      0.037        0.8    7.8     163      754.3
+medium      802049     64        5.22        19.96     3.8      0.312        9.0    7.7     311      466.3
+medium      802049    128        6.34        25.03     3.9      0.196        1.5    7.8     311      926.6
+medium      802049    256        9.21        36.23     3.9      0.142        2.4    8.1     311     1847.0
+medium      802049    512       14.89        58.59     3.9      0.114        2.0    6.2     311     3687.9
+big        2682625     64       10.96        44.15     4.0      0.690        6.7    8.3     615     1046.7
+big        2682625    128       14.42        56.66     3.9      0.443        4.9    8.8     615     2072.9
+big        2682625    256       21.28        84.52     4.0      0.330        4.2    7.1     615     4125.3
+big        2682625    512       36.36       625.12    17.2      1.221        4.0   40.5     615     8230.2
+Saved benchmarks/transformer_gradient_gpu.csv
+ratio = gradient / forward (cheap gradient principle), ms/board = gradient time per position,
+alloc = CPU memory allocated per gradient, graph = values + derivatives kept by the graph.
+
+=== 2. Breakdown of one gradient: small, 16 boards ===
+
+a. Phases (timed inside real gradients)
+   wrap parameters                    0.37 ms    3.6%   of which GC     0.00 ms
+   forward + graph building           3.18 ms   30.8%   of which GC     0.38 ms
+   topological order                  0.04 ms    0.4%   of which GC     0.00 ms
+   seed derivatives                   0.47 ms    4.5%   of which GC     0.00 ms
+   pullbacks (backward)               6.07 ms   58.8%   of which GC     0.29 ms
+   copy gradient out                  0.20 ms    2.0%   of which GC     0.00 ms
+
+=== 2. Breakdown of one gradient: medium, 16 boards ===
+
+a. Phases (timed inside real gradients)
+   wrap parameters                    0.57 ms    2.8%   of which GC     0.00 ms
+   forward + graph building           5.61 ms   28.0%   of which GC     0.55 ms
+   topological order                  0.07 ms    0.4%   of which GC     0.00 ms
+   seed derivatives                   0.90 ms    4.5%   of which GC     0.00 ms
+   pullbacks (backward)              12.50 ms   62.4%   of which GC     0.63 ms
+   copy gradient out                  0.38 ms    1.9%   of which GC     0.00 ms
+
+=== 2. Breakdown of one gradient: big, 16 boards ===
+
+a. Phases (timed inside real gradients)
+   wrap parameters                    1.23 ms    3.0%   of which GC     0.00 ms
+   forward + graph building          11.52 ms   27.9%   of which GC     1.25 ms
+   topological order                  0.14 ms    0.3%   of which GC     0.00 ms
+   seed derivatives                   1.81 ms    4.4%   of which GC     0.00 ms
+   pullbacks (backward)              25.87 ms   62.6%   of which GC     1.25 ms
+   copy gradient out                  0.76 ms    1.8%   of which GC     0.00 ms
+
+Saved benchmarks/transformer_phases_gpu.csv
