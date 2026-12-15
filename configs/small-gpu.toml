@@ -20,7 +20,7 @@ eval_subset = 50000
 validation_subset = 50000
 batched = true
 log_every = 200000
-augment = true
+augment = false
 
 [evaluation]
 every = 5
