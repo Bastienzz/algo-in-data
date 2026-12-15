@@ -7,7 +7,7 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --gres="gpu:1"
 #SBATCH --mem-per-cpu=8192 # 8GB
-#SBATCH --partition=apu
+#SBATCH --partition=gpu
 #
 #SBATCH --mail-user=bastien.dubois@student.uclouvain.be
 #SBATCH --mail-type=ALL
