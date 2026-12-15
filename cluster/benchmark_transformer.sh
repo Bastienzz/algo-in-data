@@ -13,6 +13,7 @@
 #SBATCH --mail-type=ALL
 
 export PATH="$HOME/.juliaup/bin:$PATH"
+export JULIA_DEPOT_PATH="$GLOBALSCRATCH/.julia"
 
 CONFIG=${1:-configs/small-gpu.toml}
 julia --project=training-gpu scripts/benchmark_transformer.jl --device=gpu --batches=64,256,1024
