@@ -50,8 +50,7 @@ default_opponents() = [
     "greedy" => Reversi.GreedyPlayer(),
     "positional" => Reversi.HeuristicPlayer(),
     "mobility" => Reversi.MobilityPlayer(),
-    "minimax-3" => Reversi.MinimaxPlayer(3),
-    "minimax-5" => Reversi.MinimaxPlayer(5)
+    "minimax-3" => Reversi.MinimaxPlayer(3)
 ]
 
 # takes into account the 4 possible first moves
