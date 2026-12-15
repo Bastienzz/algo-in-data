@@ -1,12 +1,12 @@
 #!/bin/bash
-# Submission script for Hercules2
+# Submission script for Dragon2
 #SBATCH --job-name=benchmark_transformer
-#SBATCH --time=10:00:00
+#SBATCH --time=1:00:00
 #
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
 #SBATCH --gres="gpu:1"
-#SBATCH --mem-per-cpu=24576 # 24GB
+#SBATCH --mem-per-cpu=1024 # 1GB
 #SBATCH --partition=gpu
 #
 #SBATCH --mail-user=bastien.dubois@student.uclouvain.be

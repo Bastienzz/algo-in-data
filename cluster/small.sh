@@ -1,5 +1,5 @@
 #!/bin/bash
-# Submission script for Hercules2
+# Submission script for Dragon2
 #SBATCH --job-name=small
 #SBATCH --time=10:00:00
 #
