@@ -1,6 +1,6 @@
 #   julia --project=training scripts/compare.jl PLAYER_A PLAYER_B 
 #         [--openings=100]
-
+#julia --project=training scripts/compare.jl runs/big-augm-HjQQCG/best.safetensors runs/small-gpu-augm/best.safetensors
 using HomeworkAD
 import Reversi
 

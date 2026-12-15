@@ -1,13 +1,13 @@
 #!/bin/bash
 # Submission script for Lyra
 #SBATCH --job-name=big
-#SBATCH --time=20:00:00
+#SBATCH --time=02:00:00
 #
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
 #SBATCH --gres="gpu:1"
 #SBATCH --mem-per-cpu=16384 # megabytes
-#SBATCH --partition=batch
+#SBATCH --partition=gpu
 #
 #SBATCH --mail-user=bastien.dubois@student.uclouvain.be
 #SBATCH --mail-type=ALL
@@ -15,4 +15,6 @@
 module load Julia/1.11.3-linux-x86_64
 
 CONFIG=${1:-configs/big.toml}
-julia --project=training-gpu scripts/train.jl "$CONFIG"
+TENSOR=${1:-runs/big-90-no-augm-batch1024/best.safetensors}
+
+julia --project=training-gpu scripts/train.jl "$CONFIG" --checkpoint "$TENSOR"
