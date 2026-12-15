@@ -1,0 +1,2 @@
+epoch,train_loss,validation_loss,validation_accuracy,validation_accuracy_all,learning_rate,training_seconds
+0,0.917371125946045,0.9217342726898193,0.64934,0.55879,0.0015,0.0
