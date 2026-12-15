@@ -12,7 +12,8 @@
 #SBATCH --mail-user=bastien.dubois@student.uclouvain.be
 #SBATCH --mail-type=ALL
 
-module load Julia/1.11.3-linux-x86_64
+export PATH="$HOME/.juliaup/bin:$PATH"
+export JULIA_DEPOT_PATH="$GLOBALSCRATCH/.julia"
 
 CONFIG=${1:-configs/big.toml}
 TENSOR=${1:-runs/big-90-no-augm-batch1024/best.safetensors}
