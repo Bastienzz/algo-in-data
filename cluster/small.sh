@@ -12,7 +12,7 @@
 #SBATCH --mail-user=bastien.dubois@student.uclouvain.be
 #SBATCH --mail-type=ALL
 
-module load Julia/1.8.1-linux-x86_64
+export PATH="$HOME/.juliaup/bin:$PATH"
 
 CONFIG=${1:-configs/small-gpu.toml}
 julia --project=training-gpu scripts/train.jl "$CONFIG"
