@@ -1,7 +1,7 @@
 # Gradient benchmark of the transformer, for several model sizes and batch sizes.
 #
 #   julia --project=training scripts/benchmark_transformer.jl [options]
-#   julia --project=training-gpu scripts/benchmark_transformer.jl --device=gpu --batches=64,256,1024
+#   julia --project=training-gpu scripts/benchmark_transformer.jl --device=gpu --batches=64,128,256,512
 #
 #   --sizes=small,medium,big    models to measure (see SIZES below)
 #   --batches=1,16,64           boards per gradient (one graph for the whole batch)
